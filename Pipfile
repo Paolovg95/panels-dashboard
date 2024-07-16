@@ -5,6 +5,8 @@ name = "pypi"
 
 [packages]
 django = "==5.0"
+django-extensions = "*"
+ipython = "*"
 
 [dev-packages]
 

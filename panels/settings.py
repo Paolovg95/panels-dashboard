@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "licitaciones",
+    "django_extensions",
 ]
 
 MIDDLEWARE = [

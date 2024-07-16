@@ -5,6 +5,10 @@ from django.conf import settings
 # Create your models here.
 
 
+def get_status():
+    return {i: i for i in settings.STATUS}
+
+
 class Categoria(models.Model):
     nombre = models.CharField(max_length=50)
 
@@ -22,6 +26,7 @@ class Licitacion(models.Model):
     precio_total = models.IntegerField()
     start_date = models.DateField(auto_now=True)
     creation_date = models.DateField(auto_now_add=True)
+    estado = models.CharField(max_length=10, choices=get_status, default="ABIERTA")
 
     class Meta:
         verbose_name = "licitacion"
