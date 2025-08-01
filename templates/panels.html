@@ -1,74 +1,38 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
-<h1>Panels</h1>
-
-{{ licitaciones_per_categoria|json_script:"licitaciones_per_categoria" }}
-{{ gastos_per_categoria|json_script:"gastos_per_categoria" }}
-
-<div class="row">
-    <h1>Total de Licitaciones por Categoría</h1>
-    <div class="col-6">
-      <canvas id="doughnut-chart"></canvas>
-    </div>    
-    <h1>Total de Gastos por Categoría</h1>
-    <div class="col-6">
-        <canvas id="bar-chart"></canvas>
+<div class="w-full h-auto max-w-full">
+  <form hx-post="/" hx-target="#content" hx-swap="innerHTML">
+    {% csrf_token %}
+    <div class="m-4">
+      <h2>Filtrar por Categoria</h2>
+        {{ form.as_p }}
+        <button type="submit" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">Filtrar</button>
+      </div>
+  </form>
+  <div x-data="{}">
+    <div id="content" hx-on::after-swap="handleClick()">
+      {{ gastos_per_categoria_abierta|json_script:"gastos_per_categoria_abierta" }}
+      {{ gastos_per_categoria_cerrada|json_script:"gastos_per_categoria_cerrada" }}
+      {{ gastos_per_categoria_finalizada|json_script:"gastos_per_categoria_finalizada" }}
+      {{ licitaciones_per_categoria|json_script:"licitaciones_per_categoria" }}
+      {{ licitaciones_per_categoria_abierta|json_script:"licitaciones_per_categoria_abierta" }}
+      {{ licitaciones_per_categoria_cerrada|json_script:"licitaciones_per_categoria_cerrada" }}
+      {{ licitaciones_per_categoria_finalizada|json_script:"licitaciones_per_categoria_finalizada" }}
     </div>
-</div>   
-<script type="text/javascript">
-const categorias = JSON.parse(document.getElementById('licitaciones_per_categoria').textContent);
-const gastos_per_categoria = JSON.parse(document.getElementById('gastos_per_categoria').textContent);
-  let chart = new Chart(document.getElementById("doughnut-chart"), {
-    type: 'doughnut',
-    data: {
-      labels: Object.keys(categorias),
-      datasets: [
-        {
-          label: "Licitaciones",
-          data: Object.values(categorias)
-        }
-      ]
-    },
-      options: {
-      legend: { display: false }, 
-      responsive: true,
-      maintainAspectRatio: false,
-      aspectRatio: 1,
-      layout: {
-        padding: {
-          left: 25,
-          right: 25,
-          top: 25,
-          bottom: 25
-        }
-      }
-    },
-  });
-  let chart2 = new Chart(document.getElementById("bar-chart"), {
-    type: 'bar',
-    data: {
-      labels: Object.keys(gastos_per_categoria),
-      datasets: [
-        {
-          label: "Total (Guaraníes)",
-          data: Object.values(gastos_per_categoria)
-        }
-      ]
-    },
-    options: {
-      legend: { display: false }, 
-      responsive: true,
-      maintainAspectRatio: false,
-      aspectRatio: 1,
-      layout: {
-        padding: {
-          left: 25,
-          right: 25,
-          top: 25,
-          bottom: 25
-        }
-      }
-    },
-  });
-</script>
+  </div>
+  <div class="w-full">
+    <h1>Total Gastos por Categoría</h1>
+    <div id="chart"></div>
+  </div>
+  <div class="grid grid-cols-2">
+    <div class="flex items-center justify-center rounded">
+      <div class="w-full">
+        <h1>Cantidad de Licitaciones por Categoría</h1>
+        <div id="chart2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static '/js/charts.js' %}" type="text/javascript"></script>
 {% endblock %}

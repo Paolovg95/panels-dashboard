@@ -25,11 +25,12 @@ SECRET_KEY = "django-insecure-pcu9qiw@0h9aar58(*sl7-*ggy-%ti68*lt)8hk6@)o_m-y^@b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
 
 # Application definition
-
+ALLOWED_HOSTS = [
+    "localhost",
+    "192.168.100.4"
+]
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -39,7 +40,11 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "licitaciones",
     "django_extensions",
+    "compressor",
+    "django_htmx",
+    "livereload"
 ]
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -49,6 +54,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
+    "livereload.middleware.LiveReloadScript"
 ]
 
 ROOT_URLCONF = "panels.urls"
@@ -118,27 +125,36 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR, "static"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+COMPRESS_ROOT = BASE_DIR / "static"
 
+COMPRESS_ENABLED = True
+
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+    "compressor.finders.CompressorFinder",
+]
 STATUS = ["ABIERTA", "CERRADA", "FINALIZADA"]
 
-CATEGORIES = [
-    "ALIMENTOS",
-    "BEBIDAS",
-    "TECNOLOGIA",
-    "CATERING",
-    "LIBRERIA",
-    "PAPELERIA",
-    "OFICINA",
-    "VEHICULOS",
-    "PISOS",
-    "MUEBLES",
-    "ELECTRODOMESTICOS",
-    "SALUD",
-    "HIGIENE",
-]
+CATEGORIES = {
+    "ALIMENTOS": "ALIMENTOS",
+    "BEBIDAS": "BEBIDAS",
+    "TECNOLOGIA": "TECNOLOGIA",
+    "CATERING": "CATERING",
+    "LIBRERIA": "LIBRERIA",
+    "PAPELERIA": "PAPELERIA",
+    "OFICINA": "OFICINA",
+    "VEHICULOS": "VEHICULOS",
+    "PISOS": "PISOS",
+    "MUEBLES": "MUEBLES",
+    "ELECTRODOMESTICOS": "ELECTRODOMESTICOS",
+    "SALUD": "SALUD",
+    "HIGIENE": "HIGIENE"
+}
